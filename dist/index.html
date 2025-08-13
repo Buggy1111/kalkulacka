@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- PWA Meta tagy -->
+    <meta name="theme-color" content="#a855f7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pečení" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Kalkulačka pro pečení" />
+    <meta name="msapplication-TileColor" content="#a855f7" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    
+    <!-- SEO a popis -->
+    <meta name="description" content="Profesionální kalkulačka pro výpočet nákladů na pečení a tvorbu receptů. Správa surovin, receptů a cenových kalkulací." />
+    <meta name="keywords" content="kalkulačka, pečení, cukrárna, recepty, náklady, suroviny, ceny" />
+    <meta name="author" content="Pavla" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Kalkulačka pro pečení" />
+    <meta property="og:description" content="Profesionální nástroj pro cukráře a pekaře" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    
+    <!-- Ikony -->
+    <link rel="icon" href="/favicon.ico" sizes="64x64" />
+    <link rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <link rel="mask-icon" href="/icon.svg" color="#a855f7" />
+    
+    <!-- Zabránění formátování telefonních čísel -->
+    <meta name="format-detection" content="telephone=no" />
+    
+    <!-- iOS splash screens -->
+    <meta name="apple-mobile-web-app-splash-screen-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" href="/apple-splash-640x1136.png" />
+    <meta name="apple-mobile-web-app-splash-screen-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="/apple-splash-750x1334.png" />
+    <meta name="apple-mobile-web-app-splash-screen-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="/apple-splash-828x1792.png" />
+    
+    <title>Kalkulačka pro pečení</title>
+    
+    <style>
+      /* Přizpůsobení pro iOS safe area */
+      @supports (padding: max(0px)) {
+        body {
+          padding-left: env(safe-area-inset-left);
+          padding-right: env(safe-area-inset-right);
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+      }
+      
+      /* Splash screen při načítání */
+      #splash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #6366f1 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.3s ease-out;
+      }
+      
+      #splash-screen svg {
+        width: 120px;
+        height: 120px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+      }
+      
+      /* Zabránění výběru textu při dvojkliku */
+      body {
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+      }
+      
+      input, textarea {
+        -webkit-user-select: text;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-D8IT-liV.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BLAaCFak.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body>
+    <!-- Splash screen -->
+    <div id="splash-screen">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+        <rect width="512" height="512" rx="128" fill="white" opacity="0.2"/>
+        <g transform="translate(128, 128)">
+          <path d="M128 32C92.7 32 64 60.7 64 96c0 25.5 15 47.6 36.6 58C108.1 192.2 141.9 224 184 224h8c42.1 0 75.9-31.8 83.4-70 21.6-10.4 36.6-32.5 36.6-58 0-35.3-28.7-64-64-64-16.1 0-30.8 6-42 15.8C194.8 38 180.9 32 166 32c-14.9 0-28.8 6-39 15.8C115.8 38 101.9 32 88 32c-13.9 0-27.8 6-39 15.8C37.8 38 23.9 32 10 32c-35.3 0-64 28.7-64 64s28.7 64 64 64h236c35.3 0 64-28.7 64-64s-28.7-64-64-64z" fill="white" opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+    
+    <div id="root"></div>
+    
+    <script>
+      // Skrytí splash screenu po načtení aplikace
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const splash = document.getElementById('splash-screen');
+          if (splash) {
+            splash.style.opacity = '0';
+            setTimeout(() => splash.remove(), 300);
+          }
+        }, 500);
+      });
+    </script>
+  </body>
+</html>
